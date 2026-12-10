@@ -127,6 +127,95 @@
   footer li{padding:4px 0}
   .legal{border-top:1px solid rgba(255,255,255,.12);margin-top:34px;padding-top:20px;font-size:.8rem;color:#8fa3b8}
 
+  /* ===== Version dynamique avec images ===== */
+  .hero{min-height:92vh;display:flex;align-items:center;background:var(--navy);padding:120px 0 120px}
+  .hero::after{display:none}
+  .slides{position:absolute;inset:0}
+  .slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.08);transition:opacity 1.6s ease,transform 7s ease-out}
+  .slide.active{opacity:1;transform:scale(1)}
+  .hero-shade{position:absolute;inset:0;background:linear-gradient(100deg,rgba(10,28,46,.92) 0%,rgba(10,28,46,.72) 45%,rgba(10,28,46,.35) 100%)}
+  .hero .stat{backdrop-filter:blur(8px);background:rgba(15,42,68,.45)}
+  .typed{border-right:3px solid var(--gold);padding-right:4px;animation:caret 1s step-end infinite}
+  @keyframes caret{50%{border-color:transparent}}
+  .dots{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:2}
+  .dots button{width:11px;height:11px;border-radius:50%;border:0;background:rgba(255,255,255,.45);cursor:pointer;padding:0;transition:all .3s}
+  .dots button.on{background:var(--gold);width:30px;border-radius:6px}
+  .scroll-down{position:absolute;bottom:26px;right:40px;color:#fff;font-size:2rem;text-decoration:none;z-index:2;animation:bob 1.8s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(8px)}}
+  .pulse{animation:pulse 2.4s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(226,169,59,.6)}70%{box-shadow:0 0 0 16px rgba(226,169,59,0)}100%{box-shadow:0 0 0 0 rgba(226,169,59,0)}}
+
+  .ticker{background:var(--gold);overflow:hidden;white-space:nowrap;padding:12px 0;font-weight:700;color:var(--navy)}
+  .ticker-track{display:inline-block;animation:scroll 38s linear infinite}
+  .ticker span{margin:0 26px}
+  .ticker span::before{content:"●";margin-right:12px;font-size:.6rem;vertical-align:middle;opacity:.6}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+  .ticker:hover .ticker-track{animation-play-state:paused}
+
+  .filters{display:flex;justify-content:center;gap:10px;margin:-18px 0 34px;flex-wrap:wrap}
+  .chip{border:1.5px solid var(--line);background:#fff;padding:8px 18px;border-radius:999px;cursor:pointer;font:inherit;font-weight:600;color:var(--muted);transition:all .2s}
+  .chip.on,.chip:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .scard{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:transform .3s,box-shadow .3s,opacity .3s}
+  .scard:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(15,42,68,.14)}
+  .scard.hide{display:none}
+  .simg{height:170px;background-size:cover;background-position:center;background-color:#c9d6e3;position:relative;transition:transform .6s}
+  .scard:hover .simg{transform:scale(1.07)}
+  .simg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(15,42,68,.55))}
+  .sico{position:absolute;left:16px;bottom:-22px;z-index:2;width:48px;height:48px;border-radius:12px;background:#fff;display:grid;place-items:center;font-size:1.45rem;box-shadow:0 6px 16px rgba(0,0,0,.15)}
+  .scard .simg{overflow:visible}
+  .sbody{padding:32px 22px 22px;position:relative;background:#fff}
+  .sbody h3{margin:0 0 6px;color:var(--navy);font-size:1.1rem}
+  .sbody p{margin:0 0 10px;color:var(--muted);font-size:.93rem}
+  .sbody ul{margin:0;padding-left:18px;font-size:.9rem}
+
+  .parallax{position:relative;background-size:cover;background-position:center;background-attachment:fixed;padding:130px 0;color:#fff;text-align:center}
+  .parallax-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,42,68,.75),rgba(15,42,68,.55))}
+  .parallax-inner{position:relative;max-width:760px}
+  .parallax h2{font-size:clamp(1.8rem,3.6vw,2.6rem);margin:0 0 14px}
+  .parallax p{font-size:1.12rem;color:#e3ebf3;margin:0 0 28px}
+
+  .city-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:230px;gap:16px}
+  .ccard{position:relative;border-radius:var(--radius);overflow:hidden;background-size:cover;background-position:center;background-color:#9fb3c8;text-decoration:none;color:#fff;display:flex;align-items:flex-end;transition:transform .35s,box-shadow .35s}
+  .ccard.big{grid-column:span 2;grid-row:span 2}
+  .ccard::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(10,28,46,.88) 100%);transition:background .35s}
+  .ccard:hover{transform:scale(1.02);box-shadow:0 18px 40px rgba(15,42,68,.25)}
+  .ccard:hover::before{background:linear-gradient(180deg,rgba(15,42,68,.2) 0%,rgba(10,28,46,.92) 100%)}
+  .cinfo{position:relative;padding:20px}
+  .cinfo h4{margin:0 0 4px;font-size:1.25rem}
+  .ccard.big .cinfo h4{font-size:2rem}
+  .cinfo p{margin:0;font-size:.88rem;color:#d8e2ec;max-height:0;opacity:0;overflow:hidden;transition:all .35s}
+  .ccard.big .cinfo p,.ccard:hover .cinfo p{max-height:80px;opacity:1}
+  .cinfo::after{content:"Choisir cette ville →";display:block;margin-top:8px;font-size:.8rem;font-weight:700;color:var(--gold);opacity:0;transition:opacity .35s}
+  .ccard:hover .cinfo::after{opacity:1}
+
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+  header.scrolled{box-shadow:0 6px 20px rgba(0,0,0,.25)}
+  .to-top{position:fixed;right:20px;bottom:20px;width:46px;height:46px;border-radius:50%;background:var(--gold);color:var(--navy);border:0;font-size:1.3rem;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.2);opacity:0;pointer-events:none;transition:opacity .3s;z-index:40}
+  .to-top.show{opacity:1;pointer-events:auto}
+
+  .credits{background:#0b2036;color:#8fa3b8;font-size:.75rem;padding:18px 0}
+  .credits summary{color:#c9d5e2;font-weight:600;font-size:.82rem}
+  .credits details{background:transparent;border:0;padding:0;margin:0}
+  .credits summary::after{color:var(--gold)}
+  .credits ul{columns:2;padding-left:18px;margin:12px 0 0}
+  .credits a{color:#b9c7d6}
+
+  @media (prefers-reduced-motion:reduce){
+    .slide,.reveal,.ticker-track,.pulse,.scroll-down{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+  }
+  @media (max-width:900px){
+    .city-grid{grid-template-columns:1fr 1fr;grid-auto-rows:200px}
+    .parallax{background-attachment:scroll}
+    .credits ul{columns:1}
+  }
+  @media (max-width:600px){
+    .city-grid{grid-template-columns:1fr}
+    .ccard.big{grid-column:auto;grid-row:span 1}
+    .ccard .cinfo p{max-height:80px;opacity:1}
+    .scroll-down{display:none}
+  }
   @media (max-width:900px){
     .hero-grid,.form-wrap,.foot{grid-template-columns:1fr}
     .g3,.g4{grid-template-columns:1fr 1fr}
@@ -162,77 +251,107 @@
 </header>
 
 <section class="hero">
+  <div class="slides" aria-hidden="true">
+    <div class="slide active" style="background-image:url('img/hero.jpg')"></div>
+    <div class="slide" style="background-image:url('img/forks.jpg')"></div>
+    <div class="slide" style="background-image:url('img/legislature.jpg')"></div>
+    <div class="slide" style="background-image:url('img/canola.jpg')"></div>
+  </div>
+  <div class="hero-shade"></div>
   <div class="wrap hero-grid">
-    <div>
+    <div class="reveal">
       <span class="tag">Inscription gratuite · Aucune expérience exigée</span>
-      <h1>Bâtissez votre avenir au <span>Manitoba</span> dans un métier qui recrute</h1>
-      <p class="lead">Rejoignez notre bassin de candidats pour des postes d'entrée dans les secteurs en pénurie de main-d'œuvre : santé, transport, agroalimentaire, construction, hôtellerie et logistique. Formation assurée en poste par de nombreux employeurs.</p>
+      <h1>Bâtissez votre avenir au <span>Manitoba</span> dans un métier qui <span class="typed" id="typed">recrute</span></h1>
+      <p class="lead">Rejoignez notre bassin de candidats pour des postes d'entrée dans les secteurs en pénurie de main-d'œuvre : santé, transport, agroalimentaire, construction, hôtellerie et logistique. Beaucoup d'employeurs forment les nouveaux employés sur place.</p>
       <div class="hero-cta">
-        <a href="#inscription" class="btn">Je m'inscris maintenant</a>
+        <a href="#inscription" class="btn pulse">Je m'inscris maintenant</a>
         <a href="#domaines" class="btn ghost">Voir les domaines</a>
       </div>
     </div>
-    <div class="stats">
-      <div class="stat"><b>8</b><span>secteurs en pénurie</span></div>
-      <div class="stat"><b>11</b><span>villes couvertes</span></div>
-      <div class="stat"><b>0 $</b><span>de frais pour le candidat</span></div>
-      <div class="stat"><b>5 min</b><span>pour s'inscrire</span></div>
+    <div class="stats reveal">
+      <div class="stat"><b data-count="8">0</b><span>secteurs en pénurie</span></div>
+      <div class="stat"><b data-count="11">0</b><span>villes couvertes</span></div>
+      <div class="stat"><b data-count="0" data-suffix=" $">0 $</b><span>de frais pour le candidat</span></div>
+      <div class="stat"><b data-count="5" data-suffix=" min">0</b><span>pour s'inscrire</span></div>
     </div>
   </div>
+  <div class="dots" id="dots"></div>
+  <a href="#domaines" class="scroll-down" aria-label="Défiler">⌄</a>
 </section>
+
+<div class="ticker" aria-label="Postes recherchés">
+  <div class="ticker-track">
+    <span>Aide-soignant(e)</span><span>Ouvrier(ère) de production</span><span>Préparateur(trice) de commandes</span><span>Manœuvre de chantier</span><span>Ouvrier(ère) agricole</span><span>Aide-cuisinier(ère)</span><span>Aide-éducateur(trice)</span><span>Préposé(e) à l'entretien</span><span>Emballeur(se)</span><span>Commis d'épicerie</span>
+    <span>Aide-soignant(e)</span><span>Ouvrier(ère) de production</span><span>Préparateur(trice) de commandes</span><span>Manœuvre de chantier</span><span>Ouvrier(ère) agricole</span><span>Aide-cuisinier(ère)</span><span>Aide-éducateur(trice)</span><span>Préposé(e) à l'entretien</span><span>Emballeur(se)</span><span>Commis d'épicerie</span>
+  </div>
+</div>
 
 <section id="domaines">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head reveal">
       <span class="kicker">Secteurs en pénurie</span>
       <h2>Des postes accessibles sans expérience professionnelle</h2>
       <p>Ces métiers d'entrée sont parmi les plus demandés au Manitoba. Les employeurs privilégient la motivation, la fiabilité et la disponibilité.</p>
     </div>
-    <div class="grid g4">
-      <div class="card"><div class="ico">🏥</div><h3>Santé &amp; soins</h3><p>Soutien aux patients et aux aînés.</p><ul><li>Aide-soignant(e)</li><li>Préposé(e) aux bénéficiaires</li><li>Aide en soins à domicile</li></ul><span class="pill">Formation courte</span></div>
-      <div class="card"><div class="ico">🥩</div><h3>Agroalimentaire</h3><p>Transformation de viande et d'aliments.</p><ul><li>Ouvrier(ère) de production</li><li>Emballeur(se)</li><li>Manutentionnaire</li></ul><span class="pill">Formé en poste</span></div>
-      <div class="card"><div class="ico">🚚</div><h3>Transport &amp; logistique</h3><p>Entrepôts et chaîne d'approvisionnement.</p><ul><li>Préparateur(trice) de commandes</li><li>Aide-livreur</li><li>Cariste (formation fournie)</li></ul><span class="pill">Formé en poste</span></div>
-      <div class="card"><div class="ico">🏗️</div><h3>Construction</h3><p>Chantiers résidentiels et commerciaux.</p><ul><li>Manœuvre</li><li>Aide-charpentier</li><li>Aide de chantier</li></ul><span class="pill">Formé en poste</span></div>
-      <div class="card"><div class="ico">🌾</div><h3>Agriculture</h3><p>Fermes, serres et élevages.</p><ul><li>Ouvrier(ère) agricole</li><li>Travailleur(se) de serre</li><li>Aide en élevage</li></ul><span class="pill">Formé en poste</span></div>
-      <div class="card"><div class="ico">🍽️</div><h3>Hôtellerie &amp; restauration</h3><p>Hôtels, restaurants, cafétérias.</p><ul><li>Aide-cuisinier(ère)</li><li>Plongeur(se)</li><li>Préposé(e) à l'entretien ménager</li></ul><span class="pill">Formé en poste</span></div>
-      <div class="card"><div class="ico">🧸</div><h3>Petite enfance</h3><p>Garderies et centres d'apprentissage.</p><ul><li>Aide-éducateur(trice)</li><li>Assistant(e) en garderie</li></ul><span class="pill">Formation courte</span></div>
-      <div class="card"><div class="ico">🧹</div><h3>Entretien &amp; services</h3><p>Bâtiments, commerces, institutions.</p><ul><li>Concierge / préposé(e) à l'entretien</li><li>Commis d'épicerie</li><li>Agent(e) de nettoyage</li></ul><span class="pill">Formé en poste</span></div>
+    <div class="filters reveal" id="filters">
+      <button class="chip on" data-f="all">Tous</button>
+      <button class="chip" data-f="court">Formation courte</button>
+      <button class="chip" data-f="poste">Formé en poste</button>
     </div>
+    <div class="grid g4" id="sectorGrid">
+      <article class="scard reveal" data-t="court"><div class="simg" style="background-image:url('img/sante.jpg')"><span class="sico">🏥</span></div><div class="sbody"><h3>Santé &amp; soins</h3><p>Soutien aux patients et aux aînés.</p><ul><li>Aide-soignant(e)</li><li>Préposé(e) aux bénéficiaires</li><li>Aide en soins à domicile</li></ul><span class="pill">Formation courte</span></div></article>
+      <article class="scard reveal" data-t="poste"><div class="simg" style="background-image:url('img/agro.jpg')"><span class="sico">🥩</span></div><div class="sbody"><h3>Agroalimentaire</h3><p>Transformation de viande et d'aliments.</p><ul><li>Ouvrier(ère) de production</li><li>Emballeur(se)</li><li>Manutentionnaire</li></ul><span class="pill">Formé en poste</span></div></article>
+      <article class="scard reveal" data-t="poste"><div class="simg" style="background-image:url('img/logistique.jpg')"><span class="sico">🚚</span></div><div class="sbody"><h3>Transport &amp; logistique</h3><p>Entrepôts et chaîne d'approvisionnement.</p><ul><li>Préparateur(trice) de commandes</li><li>Aide-livreur</li><li>Cariste (formation fournie)</li></ul><span class="pill">Formé en poste</span></div></article>
+      <article class="scard reveal" data-t="poste"><div class="simg" style="background-image:url('img/construction.jpg')"><span class="sico">🏗️</span></div><div class="sbody"><h3>Construction</h3><p>Chantiers résidentiels et commerciaux.</p><ul><li>Manœuvre</li><li>Aide-charpentier</li><li>Aide de chantier</li></ul><span class="pill">Formé en poste</span></div></article>
+      <article class="scard reveal" data-t="poste"><div class="simg" style="background-image:url('img/agriculture.jpg')"><span class="sico">🌾</span></div><div class="sbody"><h3>Agriculture</h3><p>Fermes, serres et élevages.</p><ul><li>Ouvrier(ère) agricole</li><li>Travailleur(se) de serre</li><li>Aide en élevage</li></ul><span class="pill">Formé en poste</span></div></article>
+      <article class="scard reveal" data-t="poste"><div class="simg" style="background-image:url('img/hotellerie.jpg')"><span class="sico">🍽️</span></div><div class="sbody"><h3>Hôtellerie &amp; restauration</h3><p>Hôtels, restaurants, cafétérias.</p><ul><li>Aide-cuisinier(ère)</li><li>Plongeur(se)</li><li>Préposé(e) à l'entretien ménager</li></ul><span class="pill">Formé en poste</span></div></article>
+      <article class="scard reveal" data-t="court"><div class="simg" style="background-image:url('img/enfance.jpg')"><span class="sico">🧸</span></div><div class="sbody"><h3>Petite enfance</h3><p>Garderies et centres d'apprentissage.</p><ul><li>Aide-éducateur(trice)</li><li>Assistant(e) en garderie</li></ul><span class="pill">Formation courte</span></div></article>
+      <article class="scard reveal" data-t="poste"><div class="simg" style="background-image:url('img/entretien.jpg')"><span class="sico">🧹</span></div><div class="sbody"><h3>Entretien &amp; services</h3><p>Bâtiments, commerces, institutions.</p><ul><li>Concierge / préposé(e) à l'entretien</li><li>Commis d'épicerie</li><li>Agent(e) de nettoyage</li></ul><span class="pill">Formé en poste</span></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="parallax" style="background-image:url('img/canola.jpg')">
+  <div class="parallax-shade"></div>
+  <div class="wrap parallax-inner reveal">
+    <h2>Le Manitoba, au cœur du Canada</h2>
+    <p>Des prairies dorées aux forêts boréales du Nord, une province accueillante, avec une communauté francophone vivante à Saint-Boniface et dans plusieurs villages.</p>
+    <a href="#inscription" class="btn">Commencer mon inscription</a>
   </div>
 </section>
 
 <section id="villes" class="cities">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head reveal">
       <span class="kicker">Où travailler</span>
       <h2>Les villes du Manitoba qui recrutent</h2>
       <p>Indiquez vos préférences lors de l'inscription : nous tiendrons compte de votre mobilité.</p>
     </div>
-    <div class="grid g3">
-      <div class="city"><div class="pin">W</div><div><h4>Winnipeg</h4><p>Capitale provinciale : santé, logistique, hôtellerie, construction.</p></div></div>
-      <div class="city"><div class="pin">B</div><div><h4>Brandon</h4><p>Transformation alimentaire, agriculture, soins de santé.</p></div></div>
-      <div class="city"><div class="pin">S</div><div><h4>Steinbach</h4><p>Fabrication, construction, commerce de détail.</p></div></div>
-      <div class="city"><div class="pin">W</div><div><h4>Winkler &amp; Morden</h4><p>Industrie manufacturière, agroalimentaire.</p></div></div>
-      <div class="city"><div class="pin">P</div><div><h4>Portage la Prairie</h4><p>Transformation agroalimentaire, agriculture.</p></div></div>
-      <div class="city"><div class="pin">T</div><div><h4>Thompson</h4><p>Santé, services, entretien dans le Nord.</p></div></div>
-      <div class="city"><div class="pin">S</div><div><h4>Selkirk</h4><p>Soins de santé, services communautaires.</p></div></div>
-      <div class="city"><div class="pin">D</div><div><h4>Dauphin</h4><p>Agriculture, santé, hôtellerie.</p></div></div>
-      <div class="city"><div class="pin">N</div><div><h4>The Pas &amp; Flin Flon</h4><p>Santé, services, entretien en région nordique.</p></div></div>
+    <div class="city-grid">
+      <a href="#inscription" class="ccard big reveal" data-city="Winnipeg" style="background-image:url('img/winnipeg.jpg')"><div class="cinfo"><h4>Winnipeg</h4><p>Capitale provinciale : santé, logistique, hôtellerie, construction.</p></div></a>
+      <a href="#inscription" class="ccard reveal" data-city="Brandon" style="background-image:url('img/brandon.jpg')"><div class="cinfo"><h4>Brandon</h4><p>Transformation alimentaire, agriculture, santé.</p></div></a>
+      <a href="#inscription" class="ccard reveal" data-city="Steinbach" style="background-image:url('img/steinbach.jpg')"><div class="cinfo"><h4>Steinbach</h4><p>Fabrication, construction, commerce.</p></div></a>
+      <a href="#inscription" class="ccard reveal" data-city="Winkler / Morden" style="background-image:url('img/winkler.jpg')"><div class="cinfo"><h4>Winkler &amp; Morden</h4><p>Industrie manufacturière, agroalimentaire.</p></div></a>
+      <a href="#inscription" class="ccard reveal" data-city="Portage la Prairie" style="background-image:url('img/portage.jpg')"><div class="cinfo"><h4>Portage la Prairie</h4><p>Transformation agroalimentaire, agriculture.</p></div></a>
+      <a href="#inscription" class="ccard reveal" data-city="Thompson" style="background-image:url('img/thompson.jpg')"><div class="cinfo"><h4>Thompson</h4><p>Santé, services, entretien dans le Nord.</p></div></a>
+      <a href="#inscription" class="ccard reveal" data-city="Selkirk" style="background-image:url('img/selkirk.jpg')"><div class="cinfo"><h4>Selkirk</h4><p>Soins de santé, services communautaires.</p></div></a>
+      <a href="#inscription" class="ccard reveal" data-city="Dauphin" style="background-image:url('img/dauphin.jpg')"><div class="cinfo"><h4>Dauphin</h4><p>Agriculture, santé, hôtellerie.</p></div></a>
+      <a href="#inscription" class="ccard reveal" data-city="The Pas / Flin Flon" style="background-image:url('img/flinflon.jpg')"><div class="cinfo"><h4>The Pas &amp; Flin Flon</h4><p>Santé, services, mines et entretien.</p></div></a>
     </div>
   </div>
 </section>
 
 <section id="processus">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head reveal">
       <span class="kicker">Comment ça marche</span>
       <h2>4 étapes simples</h2>
     </div>
     <div class="grid g4 steps">
-      <div class="card step"><h3>Inscription</h3><p>Remplissez le formulaire gratuit en quelques minutes.</p></div>
-      <div class="card step"><h3>Analyse du profil</h3><p>Nous évaluons votre profil, vos langues et vos préférences de ville et de secteur.</p></div>
-      <div class="card step"><h3>Mise en relation</h3><p>Si un poste correspond, nous vous contactons pour un entretien avec l'employeur.</p></div>
-      <div class="card step"><h3>Démarches</h3><p>Offre d'emploi, permis de travail et installation : on vous oriente vers les ressources officielles.</p></div>
+      <div class="card step reveal"><h3>Inscription</h3><p>Remplissez le formulaire gratuit en quelques minutes.</p></div>
+      <div class="card step reveal"><h3>Analyse du profil</h3><p>Nous évaluons votre profil, vos langues et vos préférences de ville et de secteur.</p></div>
+      <div class="card step reveal"><h3>Mise en relation</h3><p>Si un poste correspond, nous vous contactons pour un entretien avec l'employeur.</p></div>
+      <div class="card step reveal"><h3>Démarches</h3><p>Offre d'emploi, permis de travail et installation : on vous oriente vers les ressources officielles.</p></div>
     </div>
   </div>
 </section>
@@ -370,7 +489,7 @@
 
 <section id="faq">
   <div class="wrap">
-    <div class="sec-head"><span class="kicker">Questions fréquentes</span><h2>FAQ</h2></div>
+    <div class="sec-head reveal"><span class="kicker">Questions fréquentes</span><h2>FAQ</h2></div>
     <div class="faq">
       <details><summary>Faut-il vraiment aucune expérience ?</summary><p>Oui. Les postes proposés sont des emplois d'entrée pour lesquels l'employeur forme en poste. Certains métiers (aide-soignant, petite enfance) demandent une courte formation certifiante qui peut se faire après l'embauche ou avant le départ.</p></details>
       <details><summary>L'inscription est-elle payante ?</summary><p>Non, jamais. L'inscription, l'analyse du profil et la mise en relation sont entièrement gratuites. Méfiez-vous de toute personne qui vous demande de l'argent en notre nom.</p></details>
@@ -381,6 +500,8 @@
     </div>
   </div>
 </section>
+
+<button class="to-top" id="toTop" aria-label="Revenir en haut">↑</button>
 
 <footer>
   <div class="wrap">
@@ -406,6 +527,36 @@
     </div>
   </div>
 </footer>
+<div class="credits">
+  <div class="wrap">
+    <details>
+      <summary>Crédits photos : images sous licences libres, Wikimedia Commons</summary>
+      <ul>
+        <li>Winnipeg : <a href="https://commons.wikimedia.org/wiki/File:Winnipeg_skyline_%282025%29.jpg" target="_blank" rel="noopener">Quintin Soloviev</a>, CC0</li>
+        <li>Winnipeg (pont Esplanade Riel) : <a href="https://commons.wikimedia.org/wiki/File:Esplanade_Riel_Bridge_at_dusk%2C_Winnipeg%2C_Canada.jpg" target="_blank" rel="noopener">Ethan Sahagun</a>, CC BY 4.0</li>
+        <li>Winnipeg (La Fourche) : <a href="https://commons.wikimedia.org/wiki/File:Winnipeg_skyline_and_WINNIPEG_sign_at_The_Forks%2C_Manitoba%2C_Canada.jpg" target="_blank" rel="noopener">Ethan Sahagun</a>, CC BY 4.0</li>
+        <li>Brandon : <a href="https://commons.wikimedia.org/wiki/File:Brandon%2C_Manitoba_skyline.JPG" target="_blank" rel="noopener">JPark99</a>, CC BY-SA 4.0</li>
+        <li>Steinbach : <a href="https://commons.wikimedia.org/wiki/File:Steinbach_city_hall.jpg" target="_blank" rel="noopener">Mennowiki</a>, CC BY-SA 4.0</li>
+        <li>Winkler : <a href="https://commons.wikimedia.org/wiki/File:City_Hall_in_Winkler_Manitoba.jpg" target="_blank" rel="noopener">Joeseph Sparrow</a>, CC BY-SA 4.0</li>
+        <li>Portage la Prairie : <a href="https://commons.wikimedia.org/wiki/File:Portage_La_Prairie_Manitoba_Canada_%283%29.JPG" target="_blank" rel="noopener">Shahnoor Habib Munmun</a>, CC BY 3.0</li>
+        <li>Thompson : <a href="https://commons.wikimedia.org/wiki/File:Boreal_forest_near_Thompson%2C_Manitoba_from_the_train.JPG" target="_blank" rel="noopener">Ian Stewart</a>, CC BY-SA 3.0</li>
+        <li>Selkirk : <a href="https://commons.wikimedia.org/wiki/File:Selkirk_Bridge%2C_Manitoba_%28470035%29_%289444327237%29.jpg" target="_blank" rel="noopener">Robert Linsdell</a>, CC BY 2.0</li>
+        <li>Dauphin : <a href="https://commons.wikimedia.org/wiki/File:Main_Street_P5270039.jpg" target="_blank" rel="noopener">Intermedichbo</a>, CC BY-SA 4.0</li>
+        <li>Flin Flon : <a href="https://commons.wikimedia.org/wiki/File:Flin_Flon%2C_Manitoba.jpg" target="_blank" rel="noopener">Quintin Soloviev</a>, CC BY 4.0</li>
+        <li>Palais législatif du Manitoba : <a href="https://commons.wikimedia.org/wiki/File:Manitoba_Legislative_Building_01.jpg" target="_blank" rel="noopener">Jessica Losorata</a>, CC BY-SA 4.0</li>
+        <li>Champ de canola : <a href="https://commons.wikimedia.org/wiki/File:Canola_field_in_Manitoba%2C_Canada.jpg" target="_blank" rel="noopener">Ethan Sahagun</a>, CC BY-SA 3.0</li>
+        <li>Santé : <a href="https://commons.wikimedia.org/wiki/File:Nurse_with_patient.jpg" target="_blank" rel="noopener">Bill Branson</a>, Domaine public</li>
+        <li>Agroalimentaire : <a href="https://commons.wikimedia.org/wiki/File:Figure_8-_Poultry_Workers_Cutting_and_Trimming_Chickens_%2826676936363%29.jpg" target="_blank" rel="noopener">U.S. Government Accountability Office</a>, Domaine public</li>
+        <li>Logistique : <a href="https://commons.wikimedia.org/wiki/File:Docker_on_forklift.jpg" target="_blank" rel="noopener">Danny Cornelissen</a>, Attribution</li>
+        <li>Construction : <a href="https://commons.wikimedia.org/wiki/File:Construction_Workers.jpg" target="_blank" rel="noopener">Paul Keheler</a>, CC BY 2.0</li>
+        <li>Agriculture : <a href="https://commons.wikimedia.org/wiki/File:Wheat_harvest.jpg" target="_blank" rel="noopener">Auteur inconnu</a>, Domaine public</li>
+        <li>Restauration : <a href="https://commons.wikimedia.org/wiki/File:Chefs_at_Work_%28Unsplash%29.jpg" target="_blank" rel="noopener">Michael Browning</a>, CC0</li>
+        <li>Petite enfance : <a href="https://commons.wikimedia.org/wiki/File:Kids_at_daycare.jpg" target="_blank" rel="noopener">Grant Barrett</a>, CC BY 2.0</li>
+        <li>Entretien : <a href="https://commons.wikimedia.org/wiki/File:Janitor%27s_bucket_with_mop.jpg" target="_blank" rel="noopener">Husond</a>, CC BY-SA 3.0</li>
+      </ul>
+    </details>
+  </div>
+</div>
 
 <script>
   document.getElementById('yr').textContent = new Date().getFullYear();
@@ -476,6 +627,89 @@
     const s = document.getElementById('success');
     s.style.display = 'block';
     s.scrollIntoView({behavior:'smooth', block:'center'});
+  });
+  // ===== Animations =====
+  const header = document.querySelector('header');
+  const toTop = document.getElementById('toTop');
+  addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', scrollY > 20);
+    toTop.classList.toggle('show', scrollY > 700);
+  }, {passive:true});
+  toTop.onclick = () => scrollTo({top:0, behavior:'smooth'});
+
+  // Diaporama de l'en-tête
+  const slides = [...document.querySelectorAll('.slide')];
+  const dotsBox = document.getElementById('dots');
+  let cur = 0, timer;
+  slides.forEach((_, i) => {
+    const b = document.createElement('button');
+    b.setAttribute('aria-label', 'Image ' + (i + 1));
+    b.onclick = () => { go(i); restart(); };
+    dotsBox.appendChild(b);
+  });
+  const dots = [...dotsBox.children];
+  function go(i){
+    slides[cur].classList.remove('active'); dots[cur].classList.remove('on');
+    cur = i; slides[cur].classList.add('active'); dots[cur].classList.add('on');
+  }
+  function restart(){ clearInterval(timer); timer = setInterval(() => go((cur + 1) % slides.length), 6000); }
+  go(0); restart();
+
+  // Mot animé dans le titre
+  const words = ['recrute', 'forme', 'vous attend', 'a de l\'avenir'];
+  const typed = document.getElementById('typed');
+  let wi = 0, ci = words[0].length, del = true;
+  (function tick(){
+    const w = words[wi];
+    typed.textContent = w.slice(0, ci);
+    if (del){ ci--; if (ci < 0){ del = false; wi = (wi + 1) % words.length; ci = 0; } }
+    else { ci++; if (ci > words[wi].length){ del = true; ci = words[wi].length; return setTimeout(tick, 2200); } }
+    setTimeout(tick, del ? 55 : 95);
+  })();
+
+  // Apparition au défilement + compteurs
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in');
+    e.target.querySelectorAll('[data-count]').forEach(countUp);
+    io.unobserve(e.target);
+  }), {threshold:.12});
+  document.querySelectorAll('.reveal').forEach((el, i) => {
+    el.style.transitionDelay = (i % 4) * 90 + 'ms';
+    io.observe(el);
+  });
+  function countUp(el){
+    const end = +el.dataset.count, suf = el.dataset.suffix || '', t0 = performance.now();
+    (function f(t){
+      const p = Math.min((t - t0) / 1400, 1);
+      el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))) + suf;
+      if (p < 1) requestAnimationFrame(f);
+    })(t0);
+  }
+
+  // Filtres des domaines
+  document.querySelectorAll('.chip').forEach(c => c.onclick = () => {
+    document.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === c));
+    document.querySelectorAll('#sectorGrid .scard').forEach(card =>
+      card.classList.toggle('hide', c.dataset.f !== 'all' && card.dataset.t !== c.dataset.f));
+  });
+
+  // Clic sur une ville : préremplit le formulaire
+  document.querySelectorAll('.ccard').forEach(card => card.addEventListener('click', () => {
+    const sel = document.getElementById('ville');
+    [...sel.options].forEach(o => { if (o.text === card.dataset.city) sel.value = o.value || o.text; });
+    sel.dispatchEvent(new Event('change', {bubbles:true}));
+  }));
+
+  // Clic sur un domaine : coche la case correspondante
+  document.querySelectorAll('.scard').forEach(card => {
+    card.style.cursor = 'pointer';
+    card.addEventListener('click', () => {
+      const name = card.querySelector('h3').textContent.trim();
+      const box = [...document.querySelectorAll('input[name="domaines"]')].find(b => b.value === name);
+      if (box){ box.checked = true; box.dispatchEvent(new Event('change', {bubbles:true})); }
+      document.getElementById('inscription').scrollIntoView({behavior:'smooth'});
+    });
   });
 </script>
 </body>
