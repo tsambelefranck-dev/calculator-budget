@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prairie Talents Manitoba — Inscription aux postes en pénurie, sans expérience</title>
+<meta name="description" content="Inscrivez-vous gratuitement au bassin de candidats pour des postes d'entrée en pénurie dans les villes du Manitoba : santé, transport, agroalimentaire, construction, hôtellerie, logistique. Aucune expérience requise.">
+<style>
+  :root{
+    --navy:#0f2a44; --navy-2:#173a5c; --gold:#e2a93b; --gold-d:#c48f22;
+    --bg:#f6f7f9; --card:#ffffff; --ink:#1c2430; --muted:#5b6777; --line:#e3e7ec;
+    --ok:#1f7a4d; --err:#b3261e; --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+  a{color:var(--navy-2)}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:50;background:rgba(15,42,68,.97);backdrop-filter:blur(6px)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700;font-size:1.1rem}
+  .brand svg{flex:none}
+  .brand small{display:block;font-weight:400;font-size:.72rem;color:#b9c7d6;letter-spacing:.04em}
+  .menu{display:flex;gap:22px;align-items:center}
+  .menu a{color:#dbe4ee;text-decoration:none;font-size:.95rem}
+  .menu a:hover{color:#fff}
+  .btn{display:inline-block;background:var(--gold);color:#1a1a1a;font-weight:700;padding:12px 22px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;font-size:1rem;transition:background .2s}
+  .btn:hover{background:var(--gold-d)}
+  .btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6)}
+  .btn.ghost:hover{background:rgba(255,255,255,.1)}
+  .burger{display:none;background:none;border:0;color:#fff;font-size:1.6rem;cursor:pointer}
+
+  /* Hero */
+  .hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 60%,#24507a 100%);color:#fff;padding:90px 0 110px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-120px;bottom:-160px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(226,169,59,.25),transparent 65%)}
+  .hero-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:50px;align-items:center;position:relative;z-index:1}
+  .tag{display:inline-block;background:rgba(226,169,59,.18);color:var(--gold);border:1px solid rgba(226,169,59,.5);padding:6px 14px;border-radius:999px;font-size:.85rem;font-weight:600;margin-bottom:18px}
+  .hero h1{font-size:clamp(2rem,4.2vw,3.1rem);line-height:1.15;margin:0 0 18px}
+  .hero h1 span{color:var(--gold)}
+  .hero p.lead{font-size:1.15rem;color:#d4deea;max-width:560px;margin:0 0 30px}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .stat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:var(--radius);padding:22px}
+  .stat b{display:block;font-size:1.9rem;color:var(--gold)}
+  .stat span{color:#c9d5e2;font-size:.92rem}
+
+  /* Sections */
+  section{padding:80px 0}
+  .sec-head{text-align:center;max-width:720px;margin:0 auto 46px}
+  .sec-head .kicker{color:var(--gold-d);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem}
+  .sec-head h2{font-size:clamp(1.6rem,3vw,2.2rem);margin:8px 0 12px;color:var(--navy)}
+  .sec-head p{color:var(--muted);margin:0}
+
+  .grid{display:grid;gap:22px}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;transition:transform .2s,box-shadow .2s}
+  .card:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(15,42,68,.08)}
+  .card .ico{width:50px;height:50px;border-radius:12px;background:#fdf3e1;display:grid;place-items:center;font-size:1.5rem;margin-bottom:14px}
+  .card h3{margin:0 0 8px;color:var(--navy);font-size:1.12rem}
+  .card p{margin:0 0 12px;color:var(--muted);font-size:.95rem}
+  .card ul{margin:0;padding-left:18px;color:var(--ink);font-size:.92rem}
+  .pill{display:inline-block;background:#e8f4ee;color:var(--ok);font-size:.78rem;font-weight:700;padding:3px 10px;border-radius:999px;margin-top:12px}
+
+  .cities{background:#fff}
+  .city{display:flex;gap:14px;align-items:flex-start;padding:20px;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg)}
+  .city .pin{flex:none;width:38px;height:38px;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-weight:700}
+  .city h4{margin:0 0 4px;color:var(--navy)}
+  .city p{margin:0;font-size:.88rem;color:var(--muted)}
+
+  .steps{counter-reset:s}
+  .step{position:relative;padding-top:58px}
+  .step::before{counter-increment:s;content:counter(s);position:absolute;top:0;left:26px;width:44px;height:44px;border-radius:50%;background:var(--gold);color:#1a1a1a;font-weight:800;display:grid;place-items:center;font-size:1.2rem}
+  .step.card{padding-top:84px}
+
+  /* Form */
+  .form-sec{background:linear-gradient(180deg,#fff 0%,var(--bg) 100%)}
+  .form-wrap{display:grid;grid-template-columns:1fr 1.6fr;gap:40px;align-items:start}
+  .aside{background:var(--navy);color:#fff;border-radius:var(--radius);padding:32px;position:sticky;top:90px}
+  .aside h3{margin-top:0;color:var(--gold)}
+  .aside ul{padding-left:0;list-style:none;margin:0}
+  .aside li{padding:8px 0 8px 30px;position:relative;color:#d4deea}
+  .aside li::before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:800}
+  form{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:34px;box-shadow:0 10px 40px rgba(15,42,68,.06)}
+  fieldset{border:0;padding:0;margin:0 0 26px}
+  legend{font-weight:700;color:var(--navy);font-size:1.08rem;margin-bottom:14px;padding-bottom:8px;border-bottom:2px solid var(--gold);width:100%}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .field{margin-bottom:16px}
+  label{display:block;font-weight:600;font-size:.9rem;margin-bottom:6px}
+  label .req{color:var(--err)}
+  input,select,textarea{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;font:inherit;background:#fbfcfd;transition:border-color .2s}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--navy-2);background:#fff}
+  .checks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .checks label{font-weight:400;display:flex;gap:8px;align-items:center;margin:0;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;cursor:pointer;font-size:.92rem}
+  .checks input{width:auto;margin:0}
+  .checks label:has(input:checked){border-color:var(--navy-2);background:#eef4fa}
+  .consent{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:.88rem;color:var(--muted)}
+  .consent input{width:auto;margin-top:4px}
+  .hint{font-size:.8rem;color:var(--muted);margin-top:4px}
+  .error{color:var(--err);font-size:.82rem;margin-top:4px;display:none}
+  .field.invalid input,.field.invalid select{border-color:var(--err)}
+  .field.invalid .error{display:block}
+  .progress{height:6px;background:var(--line);border-radius:6px;margin-bottom:26px;overflow:hidden}
+  .progress div{height:100%;width:0;background:var(--gold);transition:width .3s}
+  .success{display:none;text-align:center;padding:50px 30px;background:#fff;border:1px solid var(--line);border-radius:var(--radius)}
+  .success .big{font-size:3.2rem}
+  .success h3{color:var(--ok);margin:10px 0}
+
+  /* FAQ */
+  details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin-bottom:12px}
+  summary{cursor:pointer;font-weight:700;color:var(--navy);list-style:none;display:flex;justify-content:space-between}
+  summary::after{content:"+";font-size:1.3rem;color:var(--gold-d)}
+  details[open] summary::after{content:"–"}
+  details p{color:var(--muted);margin:12px 0 0}
+  .faq{max-width:820px;margin:0 auto}
+
+  .warning{background:#fff8e8;border:1px solid #f0d49a;border-left:5px solid var(--gold);border-radius:12px;padding:20px 24px;max-width:900px;margin:0 auto;font-size:.95rem}
+  .warning b{color:var(--navy)}
+
+  footer{background:var(--navy);color:#b9c7d6;padding:50px 0 30px;font-size:.9rem}
+  .foot{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:30px}
+  footer h4{color:#fff;margin-top:0}
+  footer a{color:#dbe4ee;text-decoration:none}
+  footer ul{list-style:none;padding:0;margin:0}
+  footer li{padding:4px 0}
+  .legal{border-top:1px solid rgba(255,255,255,.12);margin-top:34px;padding-top:20px;font-size:.8rem;color:#8fa3b8}
+
+  @media (max-width:900px){
+    .hero-grid,.form-wrap,.foot{grid-template-columns:1fr}
+    .g3,.g4{grid-template-columns:1fr 1fr}
+    .aside{position:static}
+    .menu{display:none;position:absolute;top:68px;left:0;right:0;background:var(--navy);flex-direction:column;padding:20px;gap:14px}
+    .menu.open{display:flex}
+    .burger{display:block}
+  }
+  @media (max-width:600px){
+    .g3,.g4,.row,.checks,.stats{grid-template-columns:1fr}
+    form{padding:22px}
+    section{padding:60px 0}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="brand" aria-label="Accueil">
+      <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#e2a93b"/><path d="M8 28 L16 14 L21 22 L25 16 L32 28 Z" fill="#0f2a44"/><circle cx="29" cy="11" r="3" fill="#0f2a44"/></svg>
+      <span>Prairie Talents<small>RECRUTEMENT · MANITOBA</small></span>
+    </a>
+    <button class="burger" aria-label="Ouvrir le menu" onclick="document.querySelector('.menu').classList.toggle('open')">☰</button>
+    <nav class="menu">
+      <a href="#domaines">Domaines</a>
+      <a href="#villes">Villes</a>
+      <a href="#processus">Processus</a>
+      <a href="#faq">FAQ</a>
+      <a href="#inscription" class="btn">S'inscrire</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="tag">Inscription gratuite · Aucune expérience exigée</span>
+      <h1>Bâtissez votre avenir au <span>Manitoba</span> dans un métier qui recrute</h1>
+      <p class="lead">Rejoignez notre bassin de candidats pour des postes d'entrée dans les secteurs en pénurie de main-d'œuvre : santé, transport, agroalimentaire, construction, hôtellerie et logistique. Formation assurée en poste par de nombreux employeurs.</p>
+      <div class="hero-cta">
+        <a href="#inscription" class="btn">Je m'inscris maintenant</a>
+        <a href="#domaines" class="btn ghost">Voir les domaines</a>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>8</b><span>secteurs en pénurie</span></div>
+      <div class="stat"><b>11</b><span>villes couvertes</span></div>
+      <div class="stat"><b>0 $</b><span>de frais pour le candidat</span></div>
+      <div class="stat"><b>5 min</b><span>pour s'inscrire</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="domaines">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Secteurs en pénurie</span>
+      <h2>Des postes accessibles sans expérience professionnelle</h2>
+      <p>Ces métiers d'entrée sont parmi les plus demandés au Manitoba. Les employeurs privilégient la motivation, la fiabilité et la disponibilité.</p>
+    </div>
+    <div class="grid g4">
+      <div class="card"><div class="ico">🏥</div><h3>Santé &amp; soins</h3><p>Soutien aux patients et aux aînés.</p><ul><li>Aide-soignant(e)</li><li>Préposé(e) aux bénéficiaires</li><li>Aide en soins à domicile</li></ul><span class="pill">Formation courte</span></div>
+      <div class="card"><div class="ico">🥩</div><h3>Agroalimentaire</h3><p>Transformation de viande et d'aliments.</p><ul><li>Ouvrier(ère) de production</li><li>Emballeur(se)</li><li>Manutentionnaire</li></ul><span class="pill">Formé en poste</span></div>
+      <div class="card"><div class="ico">🚚</div><h3>Transport &amp; logistique</h3><p>Entrepôts et chaîne d'approvisionnement.</p><ul><li>Préparateur(trice) de commandes</li><li>Aide-livreur</li><li>Cariste (formation fournie)</li></ul><span class="pill">Formé en poste</span></div>
+      <div class="card"><div class="ico">🏗️</div><h3>Construction</h3><p>Chantiers résidentiels et commerciaux.</p><ul><li>Manœuvre</li><li>Aide-charpentier</li><li>Aide de chantier</li></ul><span class="pill">Formé en poste</span></div>
+      <div class="card"><div class="ico">🌾</div><h3>Agriculture</h3><p>Fermes, serres et élevages.</p><ul><li>Ouvrier(ère) agricole</li><li>Travailleur(se) de serre</li><li>Aide en élevage</li></ul><span class="pill">Formé en poste</span></div>
+      <div class="card"><div class="ico">🍽️</div><h3>Hôtellerie &amp; restauration</h3><p>Hôtels, restaurants, cafétérias.</p><ul><li>Aide-cuisinier(ère)</li><li>Plongeur(se)</li><li>Préposé(e) à l'entretien ménager</li></ul><span class="pill">Formé en poste</span></div>
+      <div class="card"><div class="ico">🧸</div><h3>Petite enfance</h3><p>Garderies et centres d'apprentissage.</p><ul><li>Aide-éducateur(trice)</li><li>Assistant(e) en garderie</li></ul><span class="pill">Formation courte</span></div>
+      <div class="card"><div class="ico">🧹</div><h3>Entretien &amp; services</h3><p>Bâtiments, commerces, institutions.</p><ul><li>Concierge / préposé(e) à l'entretien</li><li>Commis d'épicerie</li><li>Agent(e) de nettoyage</li></ul><span class="pill">Formé en poste</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="villes" class="cities">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Où travailler</span>
+      <h2>Les villes du Manitoba qui recrutent</h2>
+      <p>Indiquez vos préférences lors de l'inscription : nous tiendrons compte de votre mobilité.</p>
+    </div>
+    <div class="grid g3">
+      <div class="city"><div class="pin">W</div><div><h4>Winnipeg</h4><p>Capitale provinciale : santé, logistique, hôtellerie, construction.</p></div></div>
+      <div class="city"><div class="pin">B</div><div><h4>Brandon</h4><p>Transformation alimentaire, agriculture, soins de santé.</p></div></div>
+      <div class="city"><div class="pin">S</div><div><h4>Steinbach</h4><p>Fabrication, construction, commerce de détail.</p></div></div>
+      <div class="city"><div class="pin">W</div><div><h4>Winkler &amp; Morden</h4><p>Industrie manufacturière, agroalimentaire.</p></div></div>
+      <div class="city"><div class="pin">P</div><div><h4>Portage la Prairie</h4><p>Transformation agroalimentaire, agriculture.</p></div></div>
+      <div class="city"><div class="pin">T</div><div><h4>Thompson</h4><p>Santé, services, entretien dans le Nord.</p></div></div>
+      <div class="city"><div class="pin">S</div><div><h4>Selkirk</h4><p>Soins de santé, services communautaires.</p></div></div>
+      <div class="city"><div class="pin">D</div><div><h4>Dauphin</h4><p>Agriculture, santé, hôtellerie.</p></div></div>
+      <div class="city"><div class="pin">N</div><div><h4>The Pas &amp; Flin Flon</h4><p>Santé, services, entretien en région nordique.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="processus">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Comment ça marche</span>
+      <h2>4 étapes simples</h2>
+    </div>
+    <div class="grid g4 steps">
+      <div class="card step"><h3>Inscription</h3><p>Remplissez le formulaire gratuit en quelques minutes.</p></div>
+      <div class="card step"><h3>Analyse du profil</h3><p>Nous évaluons votre profil, vos langues et vos préférences de ville et de secteur.</p></div>
+      <div class="card step"><h3>Mise en relation</h3><p>Si un poste correspond, nous vous contactons pour un entretien avec l'employeur.</p></div>
+      <div class="card step"><h3>Démarches</h3><p>Offre d'emploi, permis de travail et installation : on vous oriente vers les ressources officielles.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="inscription" class="form-sec">
+  <div class="wrap form-wrap">
+    <aside class="aside">
+      <h3>Pourquoi s'inscrire ?</h3>
+      <ul>
+        <li>Inscription 100 % gratuite</li>
+        <li>Aucune expérience professionnelle requise</li>
+        <li>Postes avec formation en entreprise</li>
+        <li>Choix de la ville et du secteur</li>
+        <li>Candidatures francophones bienvenues</li>
+        <li>Vos données restent confidentielles</li>
+      </ul>
+      <p style="color:#b9c7d6;font-size:.85rem;margin-bottom:0">Les champs marqués <span style="color:#ff8a80">*</span> sont obligatoires.</p>
+    </aside>
+
+    <div>
+      <form id="regForm" name="inscription-manitoba" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+        <input type="hidden" name="form-name" value="inscription-manitoba">
+        <p hidden><label>Ne pas remplir : <input name="bot-field"></label></p>
+        <div class="progress" aria-hidden="true"><div id="bar"></div></div>
+
+        <fieldset>
+          <legend>1. Informations personnelles</legend>
+          <div class="row">
+            <div class="field"><label for="prenom">Prénom <span class="req">*</span></label><input id="prenom" name="prenom" required autocomplete="given-name"><div class="error">Veuillez indiquer votre prénom.</div></div>
+            <div class="field"><label for="nom">Nom <span class="req">*</span></label><input id="nom" name="nom" required autocomplete="family-name"><div class="error">Veuillez indiquer votre nom.</div></div>
+          </div>
+          <div class="row">
+            <div class="field"><label for="email">Courriel <span class="req">*</span></label><input id="email" name="email" type="email" required autocomplete="email"><div class="error">Adresse courriel invalide.</div></div>
+            <div class="field"><label for="tel">Téléphone / WhatsApp <span class="req">*</span></label><input id="tel" name="telephone" type="tel" required placeholder="+237 6XX XX XX XX" autocomplete="tel"><div class="error">Numéro requis.</div></div>
+          </div>
+          <div class="row">
+            <div class="field"><label for="naissance">Date de naissance <span class="req">*</span></label><input id="naissance" name="date_naissance" type="date" required><div class="error">Vous devez avoir au moins 18 ans.</div></div>
+            <div class="field"><label for="pays">Pays de résidence actuel <span class="req">*</span></label><input id="pays" name="pays_residence" required list="paysList"><datalist id="paysList"><option>Canada</option><option>Cameroun</option><option>Côte d'Ivoire</option><option>Sénégal</option><option>RD Congo</option><option>Bénin</option><option>Togo</option><option>Burkina Faso</option><option>Mali</option><option>Gabon</option><option>Guinée</option><option>Maroc</option><option>Tunisie</option><option>Algérie</option><option>Haïti</option><option>France</option></datalist><div class="error">Champ requis.</div></div>
+          </div>
+          <div class="field"><label for="statut">Statut actuel au Canada <span class="req">*</span></label>
+            <select id="statut" name="statut_canada" required>
+              <option value="">— Choisir —</option>
+              <option>Citoyen(ne) canadien(ne)</option>
+              <option>Résident(e) permanent(e)</option>
+              <option>Titulaire d'un permis de travail</option>
+              <option>Étudiant(e) international(e)</option>
+              <option>Hors du Canada (aucun statut)</option>
+              <option>Autre</option>
+            </select><div class="error">Champ requis.</div></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>2. Domaines souhaités</legend>
+          <p class="hint" style="margin-top:-6px">Cochez un ou plusieurs domaines.</p>
+          <div class="checks" id="domainesBox">
+            <label><input type="checkbox" name="domaines" value="Santé & soins"> Santé &amp; soins</label>
+            <label><input type="checkbox" name="domaines" value="Agroalimentaire"> Agroalimentaire</label>
+            <label><input type="checkbox" name="domaines" value="Transport & logistique"> Transport &amp; logistique</label>
+            <label><input type="checkbox" name="domaines" value="Construction"> Construction</label>
+            <label><input type="checkbox" name="domaines" value="Agriculture"> Agriculture</label>
+            <label><input type="checkbox" name="domaines" value="Hôtellerie & restauration"> Hôtellerie &amp; restauration</label>
+            <label><input type="checkbox" name="domaines" value="Petite enfance"> Petite enfance</label>
+            <label><input type="checkbox" name="domaines" value="Entretien & services"> Entretien &amp; services</label>
+          </div>
+          <div class="error" id="domErr">Choisissez au moins un domaine.</div>
+        </fieldset>
+
+        <fieldset>
+          <legend>3. Ville et disponibilité</legend>
+          <div class="row">
+            <div class="field"><label for="ville">Ville préférée <span class="req">*</span></label>
+              <select id="ville" name="ville" required>
+                <option value="">— Choisir —</option>
+                <option>Winnipeg</option><option>Brandon</option><option>Steinbach</option>
+                <option>Winkler / Morden</option><option>Portage la Prairie</option><option>Thompson</option>
+                <option>Selkirk</option><option>Dauphin</option><option>The Pas / Flin Flon</option>
+                <option>Peu importe (toute ville du Manitoba)</option>
+              </select><div class="error">Champ requis.</div></div>
+            <div class="field"><label for="dispo">Disponibilité <span class="req">*</span></label>
+              <select id="dispo" name="disponibilite" required>
+                <option value="">— Choisir —</option>
+                <option>Immédiate</option><option>Dans 1 à 3 mois</option><option>Dans 3 à 6 mois</option><option>Plus de 6 mois</option>
+              </select><div class="error">Champ requis.</div></div>
+          </div>
+          <div class="field"><label for="horaire">Type d'emploi recherché</label>
+            <select id="horaire" name="type_emploi"><option>Temps plein</option><option>Temps partiel</option><option>Saisonnier</option><option>Indifférent</option></select></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>4. Profil</legend>
+          <div class="row">
+            <div class="field"><label for="etudes">Niveau d'études <span class="req">*</span></label>
+              <select id="etudes" name="niveau_etudes" required>
+                <option value="">— Choisir —</option>
+                <option>Primaire</option><option>Secondaire (sans diplôme)</option><option>Baccalauréat / diplôme secondaire</option><option>Formation professionnelle / BTS</option><option>Licence / Bachelor</option><option>Master ou plus</option>
+              </select><div class="error">Champ requis.</div></div>
+            <div class="field"><label for="permis">Permis de conduire</label>
+              <select id="permis" name="permis_conduire"><option>Non</option><option>Oui</option></select></div>
+          </div>
+          <div class="row">
+            <div class="field"><label for="fr">Niveau de français <span class="req">*</span></label>
+              <select id="fr" name="niveau_francais" required><option value="">— Choisir —</option><option>Débutant</option><option>Intermédiaire</option><option>Avancé</option><option>Langue maternelle</option></select><div class="error">Champ requis.</div></div>
+            <div class="field"><label for="en">Niveau d'anglais <span class="req">*</span></label>
+              <select id="en" name="niveau_anglais" required><option value="">— Choisir —</option><option>Aucun</option><option>Débutant</option><option>Intermédiaire</option><option>Avancé</option></select><div class="error">Champ requis.</div></div>
+          </div>
+          <div class="field"><label for="motivation">Parlez-nous de vous et de votre motivation</label>
+            <textarea id="motivation" name="motivation" rows="4" maxlength="1000" placeholder="Vos qualités, vos compétences (même hors emploi : bénévolat, études, travaux familiaux…), pourquoi le Manitoba ?"></textarea>
+            <div class="hint"><span id="count">0</span>/1000 caractères</div></div>
+        </fieldset>
+
+        <fieldset>
+          <div class="field"><label class="consent"><input type="checkbox" id="consent" name="consentement" value="oui" required> J'accepte que mes informations soient utilisées uniquement pour me proposer des offres d'emploi et me contacter. Je comprends que l'inscription ne garantit ni un emploi, ni un visa ou un permis de travail.</label><div class="error">Votre consentement est requis.</div></div>
+        </fieldset>
+
+        <button type="submit" class="btn" style="width:100%;padding:16px">Envoyer mon inscription</button>
+      </form>
+
+      <div class="success" id="success" role="status">
+        <div class="big">✅</div>
+        <h3>Inscription reçue, merci <span id="who"></span> !</h3>
+        <p>Votre profil a été ajouté à notre bassin de candidats. Si un poste correspond à votre profil, nous vous contacterons par courriel ou WhatsApp.</p>
+        <p style="color:var(--muted);font-size:.9rem">Rappel : nous ne vous demanderons <b>jamais</b> de paiement pour une inscription, un entretien ou une offre d'emploi.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="warning">
+      <b>⚠️ Attention aux arnaques.</b> L'inscription et le placement sont <b>gratuits</b> pour les candidats. Au Manitoba, la loi interdit aux recruteurs de facturer des frais aux travailleurs. Ne payez jamais pour obtenir une offre d'emploi. Pour les démarches d'immigration, référez-vous uniquement aux sites officiels : <a href="https://www.canada.ca/fr/immigration-refugies-citoyennete.html" target="_blank" rel="noopener">IRCC (canada.ca)</a> et <a href="https://immigratemanitoba.com/fr/" target="_blank" rel="noopener">Immigrer au Manitoba</a>.
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head"><span class="kicker">Questions fréquentes</span><h2>FAQ</h2></div>
+    <div class="faq">
+      <details><summary>Faut-il vraiment aucune expérience ?</summary><p>Oui. Les postes proposés sont des emplois d'entrée pour lesquels l'employeur forme en poste. Certains métiers (aide-soignant, petite enfance) demandent une courte formation certifiante qui peut se faire après l'embauche ou avant le départ.</p></details>
+      <details><summary>L'inscription est-elle payante ?</summary><p>Non, jamais. L'inscription, l'analyse du profil et la mise en relation sont entièrement gratuites. Méfiez-vous de toute personne qui vous demande de l'argent en notre nom.</p></details>
+      <details><summary>Je vis hors du Canada, puis-je m'inscrire ?</summary><p>Oui. Notez toutefois que travailler au Canada nécessite un permis de travail. Une offre d'emploi d'un employeur canadien peut appuyer une demande, mais la décision revient exclusivement à Immigration, Réfugiés et Citoyenneté Canada (IRCC). Nous ne garantissons ni visa ni permis.</p></details>
+      <details><summary>Dois-je parler anglais ?</summary><p>L'anglais est la langue principale au travail au Manitoba. Un niveau de base est un atout important, mais des communautés francophones (Saint-Boniface à Winnipeg, Sainte-Anne, Saint-Pierre-Jolys…) offrent aussi des opportunités en français.</p></details>
+      <details><summary>Combien de temps avant d'être contacté ?</summary><p>Cela dépend des besoins des employeurs et de votre profil. Nous contactons uniquement les candidats dont le profil correspond à un poste ouvert. Gardez votre courriel et WhatsApp actifs.</p></details>
+      <details><summary>Que faites-vous de mes données ?</summary><p>Vos données servent uniquement au recrutement. Elles ne sont ni vendues ni partagées sans votre accord. Vous pouvez demander leur suppression à tout moment en nous écrivant.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a href="#" class="brand" style="margin-bottom:12px">
+          <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#e2a93b"/><path d="M8 28 L16 14 L21 22 L25 16 L32 28 Z" fill="#0f2a44"/><circle cx="29" cy="11" r="3" fill="#0f2a44"/></svg>
+          <span>Prairie Talents</span>
+        </a>
+        <p>Bassin de candidats pour les postes d'entrée en pénurie dans les villes du Manitoba.</p>
+      </div>
+      <div>
+        <h4>Navigation</h4>
+        <ul><li><a href="#domaines">Domaines</a></li><li><a href="#villes">Villes</a></li><li><a href="#processus">Processus</a></li><li><a href="#inscription">Inscription</a></li></ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul><li>✉️ <a href="mailto:contact@votre-domaine.com">contact@votre-domaine.com</a></li><li>📍 Winnipeg, Manitoba, Canada</li><li>🕘 Lun–Ven, 9 h – 17 h (HNC)</li></ul>
+      </div>
+    </div>
+    <div class="legal">
+      © <span id="yr"></span> Prairie Talents. Organisme privé, non affilié au gouvernement du Canada ni au gouvernement du Manitoba. L'inscription ne constitue ni une offre d'emploi ni une garantie d'obtention d'un visa ou d'un permis de travail.
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  const form = document.getElementById('regForm');
+  const bar = document.getElementById('bar');
+  const required = [...form.querySelectorAll('[required]')];
+  const domBoxes = [...form.querySelectorAll('input[name="domaines"]')];
+  const domErr = document.getElementById('domErr');
+
+  // Compteur de caractères
+  const mot = document.getElementById('motivation');
+  mot.addEventListener('input', () => document.getElementById('count').textContent = mot.value.length);
+
+  // Barre de progression
+  function updateProgress(){
+    const total = required.length + 1;
+    let done = required.filter(el => el.type === 'checkbox' ? el.checked : el.value.trim()).length;
+    if (domBoxes.some(b => b.checked)) done++;
+    bar.style.width = Math.round(done / total * 100) + '%';
+  }
+  form.addEventListener('input', updateProgress);
+  form.addEventListener('change', updateProgress);
+
+  function age(d){
+    const b = new Date(d), n = new Date();
+    let a = n.getFullYear() - b.getFullYear();
+    const m = n.getMonth() - b.getMonth();
+    if (m < 0 || (m === 0 && n.getDate() < b.getDate())) a--;
+    return a;
+  }
+
+  function validate(){
+    let ok = true;
+    required.forEach(el => {
+      const f = el.closest('.field');
+      let valid = el.type === 'checkbox' ? el.checked : el.value.trim() !== '';
+      if (valid && el.type === 'email') valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value);
+      if (valid && el.id === 'naissance') valid = age(el.value) >= 18;
+      if (f) f.classList.toggle('invalid', !valid);
+      if (!valid) ok = false;
+    });
+    const domOk = domBoxes.some(b => b.checked);
+    domErr.style.display = domOk ? 'none' : 'block';
+    if (!domOk) ok = false;
+    return ok;
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!validate()){
+      const first = form.querySelector('.invalid') || domErr;
+      first.scrollIntoView({behavior:'smooth', block:'center'});
+      return;
+    }
+    const btn = form.querySelector('button[type=submit]');
+    btn.disabled = true; btn.textContent = 'Envoi en cours…';
+    try {
+      // Envoi compatible Netlify Forms (fonctionne une fois le site déployé sur Netlify)
+      await fetch('/', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+        body: new URLSearchParams(new FormData(form)).toString()
+      });
+    } catch (err) { /* hors ligne / aperçu local : on affiche quand même la confirmation */ }
+    document.getElementById('who').textContent = document.getElementById('prenom').value.trim();
+    form.style.display = 'none';
+    const s = document.getElementById('success');
+    s.style.display = 'block';
+    s.scrollIntoView({behavior:'smooth', block:'center'});
+  });
+</script>
+</body>
+</html>
