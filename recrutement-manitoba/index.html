@@ -711,6 +711,37 @@
       document.getElementById('inscription').scrollIntoView({behavior:'smooth'});
     });
   });
+  // Secours : si une photo locale manque, on l'affiche depuis Wikimedia Commons
+  const COMMONS = {
+"hero": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Winnipeg_skyline_%282025%29.jpg/960px-Winnipeg_skyline_%282025%29.jpg",
+"winnipeg": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Esplanade_Riel_Bridge_at_dusk%2C_Winnipeg%2C_Canada.jpg/960px-Esplanade_Riel_Bridge_at_dusk%2C_Winnipeg%2C_Canada.jpg",
+"forks": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Winnipeg_skyline_and_WINNIPEG_sign_at_The_Forks%2C_Manitoba%2C_Canada.jpg/960px-Winnipeg_skyline_and_WINNIPEG_sign_at_The_Forks%2C_Manitoba%2C_Canada.jpg",
+"brandon": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Brandon%2C_Manitoba_skyline.JPG/960px-Brandon%2C_Manitoba_skyline.JPG",
+"steinbach": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Steinbach_city_hall.jpg/960px-Steinbach_city_hall.jpg",
+"winkler": "https://upload.wikimedia.org/wikipedia/commons/5/58/City_Hall_in_Winkler_Manitoba.jpg",
+"portage": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Portage_La_Prairie_Manitoba_Canada_%283%29.JPG/960px-Portage_La_Prairie_Manitoba_Canada_%283%29.JPG",
+"thompson": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Boreal_forest_near_Thompson%2C_Manitoba_from_the_train.JPG/960px-Boreal_forest_near_Thompson%2C_Manitoba_from_the_train.JPG",
+"selkirk": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Selkirk_Bridge%2C_Manitoba_%28470035%29_%289444327237%29.jpg/960px-Selkirk_Bridge%2C_Manitoba_%28470035%29_%289444327237%29.jpg",
+"dauphin": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Main_Street_P5270039.jpg/960px-Main_Street_P5270039.jpg",
+"flinflon": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Flin_Flon%2C_Manitoba.jpg/960px-Flin_Flon%2C_Manitoba.jpg",
+"legislature": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Manitoba_Legislative_Building_01.jpg/960px-Manitoba_Legislative_Building_01.jpg",
+"canola": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Canola_field_in_Manitoba%2C_Canada.jpg/960px-Canola_field_in_Manitoba%2C_Canada.jpg",
+"sante": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Nurse_with_patient.jpg/960px-Nurse_with_patient.jpg",
+"agro": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Figure_8-_Poultry_Workers_Cutting_and_Trimming_Chickens_%2826676936363%29.jpg/960px-Figure_8-_Poultry_Workers_Cutting_and_Trimming_Chickens_%2826676936363%29.jpg",
+"logistique": "https://upload.wikimedia.org/wikipedia/commons/2/28/Docker_on_forklift.jpg",
+"construction": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Construction_Workers.jpg/960px-Construction_Workers.jpg",
+"agriculture": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Wheat_harvest.jpg",
+"hotellerie": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Chefs_at_Work_%28Unsplash%29.jpg/960px-Chefs_at_Work_%28Unsplash%29.jpg",
+"enfance": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Kids_at_daycare.jpg/960px-Kids_at_daycare.jpg",
+"entretien": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Janitor%27s_bucket_with_mop.jpg/960px-Janitor%27s_bucket_with_mop.jpg"
+};
+  document.querySelectorAll('[style*="img/"]').forEach(el => {
+    const k = (el.style.backgroundImage.match(/img\/([a-z]+)\.jpg/) || [])[1];
+    if (!k || !COMMONS[k]) return;
+    const t = new Image();
+    t.onerror = () => { el.style.backgroundImage = `url("${COMMONS[k]}")`; };
+    t.src = 'img/' + k + '.jpg';
+  });
 </script>
 </body>
 </html>
